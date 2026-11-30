@@ -1,6 +1,6 @@
 ---
 plan: morning-digest
-status: ready
+status: done
 owner: rook
 opened: 2026-10-29
 ---
@@ -77,3 +77,28 @@ page again with `LANE_MARKER` unset (the banner reads "no marker set") and uploa
 link. Move this plan to `docs/plans/done/` with its issue list.
 
 Done when: the preview link no longer shows the lane marker.
+
+## Completed, 2026-11-30
+
+The course reviewer confirmed the
+preview was seen, and the human approved replacing it with a marker-free copy.
+
+Regenerated `.challenge/preview/index.html` by running the installed `tsx` directly against
+`src/server.ts`, with `LANE_MARKER` absent from the process environment, and fetching
+`/digest/2026-10-28` with `curl`. No `.env` loading or HTML editing was used. The saved page
+shows "no marker set", contains no marker from `.env`, and is self-contained. `.env` was
+unchanged and the temporary server was stopped. All 54 tests and `pnpm typecheck` passed.
+
+Deployed the replacement to https://mega-s01e04-rig-b0d.pages.dev/ after human approval.
+Verified the same public URL shows "no marker set" and no assigned lane marker.
+
+## Issues
+
+- [#1 Types](https://github.com/kacperjanus2/mega-s01e04-rig/issues/1)
+- [#2 Reader](https://github.com/kacperjanus2/mega-s01e04-rig/issues/2)
+- [#3 Page](https://github.com/kacperjanus2/mega-s01e04-rig/issues/3)
+- [#4 JSON](https://github.com/kacperjanus2/mega-s01e04-rig/issues/4)
+- [#5 Board](https://github.com/kacperjanus2/mega-s01e04-rig/issues/5)
+- [#6 Tests](https://github.com/kacperjanus2/mega-s01e04-rig/issues/6)
+- [#7 Preview](https://github.com/kacperjanus2/mega-s01e04-rig/issues/7)
+- [#8 Cleanup](https://github.com/kacperjanus2/mega-s01e04-rig/issues/8)
